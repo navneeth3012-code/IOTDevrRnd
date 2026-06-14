@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "author": "Codex",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": -7.2,
+      "left": -3.9,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "bulb",
+      "top": -83.2,
+      "left": 235.4,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -22.2,
+      "left": 284.8,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 176.2,
+      "left": 259.2,
+      "attrs": {
+        "color": "green",
+        "label": "Manual Toggle"
+      }
+    }
+  ],
+  "connections": [
+    [ "uno:8", "bulb:A", "green", [ "v0" ] ],
+    [ "bulb:C", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "uno:GND.2", "black", [ "h0" ] ],
+    [ "uno:2", "btn1:1.l", "blue", [ "v0" ] ],
+    [ "btn1:2.l", "uno:GND.1", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
